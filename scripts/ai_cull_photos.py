@@ -94,15 +94,29 @@ class PhotoScore:
 
     @classmethod
     def from_dict(cls, data: dict) -> "PhotoScore":
+        composition = float(data["composition"])
+        lighting = float(data["lighting"])
+        focus = float(data["focus"])
+        color = float(data["color"])
+        story = float(data["story"])
+        creativity = float(data["creativity"])
+        overall = (
+            (composition * 0.15)
+            + (lighting * 0.15)
+            + (focus * 0.10)
+            + (color * 0.10)
+            + (story * 0.30)
+            + (creativity * 0.20)
+        )
         return cls(
             filename=data["filename"],
-            composition=float(data["composition"]),
-            lighting=float(data["lighting"]),
-            focus=float(data["focus"]),
-            color=float(data["color"]),
-            story=float(data["story"]),
-            creativity=float(data["creativity"]),
-            overall=float(data["overall"]),
+            composition=composition,
+            lighting=lighting,
+            focus=focus,
+            color=color,
+            story=story,
+            creativity=creativity,
+            overall=overall,
             notes=data.get("notes", ""),
         )
 
